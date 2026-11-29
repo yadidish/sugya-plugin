@@ -29,5 +29,13 @@ Follow the sugya method (`sugya-method`).
 7. **Not found** after the three attempts: say so plainly, show what was searched, and
    suggest what the person could add (a rarer word, the tractate they remember).
 
+8. **A work outside the library** (the Zohar and the kabbalistic works, modern and academic
+   books): say that the library does not hold it. What a work in the library quotes from it
+   may be given as that work's quotation — its reference, its words, and the page it names,
+   said to be that author's citation. Add no page, volume, section name or wording of the
+   absent work from memory — no «where to look» either, and not even marked «from memory»
+   or «about»: a flagged guess is copied as a citation all the same. The pointer the person
+   takes away is the one the library's author gives, or none.
+
 Never present a source you did not fetch. Never «correct» the person's quotation from memory —
 show the fetched wording next to theirs.

@@ -33,7 +33,7 @@ Follow the sugya method (`sugya-method`). Then:
    person completes with you is `mark_learned(action: "reviewed")`.
 
 What not to do: no introduction about the tractate or the topic from memory — the fetched text
-is the lesson; no Steinsaltz-style paraphrase presented as the Gemara's words; no
+is the lesson; no paraphrase presented as the Gemara's words; no
 «the Gemara concludes» without the segment that concludes it; no halakhic bottom line —
 if the sugya has a practical upshot, point to the Shulchan Arukh through `get_links` and
 add the rav line.

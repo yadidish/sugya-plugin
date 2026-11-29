@@ -12,6 +12,25 @@
             "minLength": 2,
             "maxLength": 120,
             "description": "Hebrew keywords, a Hebrew phrase, or an exact English ref"
+          },
+          "category": {
+            "description": "Search only this slice of the library",
+            "type": "string",
+            "enum": [
+              "tanakh",
+              "mishnah",
+              "talmud",
+              "commentary",
+              "midrash",
+              "halakhah",
+              "shulchan-arukh",
+              "mishneh-torah",
+              "responsa",
+              "musar",
+              "chasidut",
+              "machshava",
+              "tosefta"
+            ]
           }
         },
         "required": [
@@ -67,6 +86,7 @@
         "additionalProperties": false
       },
       "annotations": {
+        "title": "Search the sugya library",
         "readOnlyHint": true,
         "idempotentHint": true,
         "openWorldHint": false
@@ -159,6 +179,7 @@
         "additionalProperties": false
       },
       "annotations": {
+        "title": "Read a text from the sugya library",
         "readOnlyHint": true,
         "idempotentHint": true,
         "openWorldHint": false
@@ -275,9 +296,10 @@
         "additionalProperties": false
       },
       "annotations": {
+        "title": "Texts connected to a reference",
         "readOnlyHint": true,
         "idempotentHint": true,
-        "openWorldHint": true
+        "openWorldHint": false
       }
     },
     {
@@ -300,9 +322,10 @@
         "$schema": "https://json-schema.org/draft/2020-12/schema"
       },
       "annotations": {
+        "title": "Jewish calendar: date, daf yomi, cycles, zmanim",
         "readOnlyHint": true,
         "idempotentHint": true,
-        "openWorldHint": true
+        "openWorldHint": false
       }
     },
     {
@@ -325,9 +348,10 @@
         "$schema": "https://json-schema.org/draft/2020-12/schema"
       },
       "annotations": {
+        "title": "Look up an Aramaic or Hebrew word",
         "readOnlyHint": true,
         "idempotentHint": true,
-        "openWorldHint": true
+        "openWorldHint": false
       }
     },
     {
@@ -376,6 +400,7 @@
         "$schema": "https://json-schema.org/draft/2020-12/schema"
       },
       "annotations": {
+        "title": "Shiurim, review pages and Q&A archives for a daf or question",
         "readOnlyHint": true,
         "idempotentHint": true,
         "openWorldHint": true
@@ -393,8 +418,10 @@
             "enum": [
               "sugya-method",
               "daf-yomi",
+              "chavruta",
               "find-source",
-              "marei-mekomot"
+              "marei-mekomot",
+              "calendar"
             ],
             "description": "Which guide to read"
           }
@@ -405,8 +432,469 @@
         "$schema": "https://json-schema.org/draft/2020-12/schema"
       },
       "annotations": {
+        "title": "Read a sugya study guide",
         "readOnlyHint": true,
         "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "my_learning",
+      "title": "What the person is learning (their sugya account)",
+      "description": "The signed-in person's own learning on sugya.org: today's daf and whether they marked it, the trail of where they last read (daf and stop, or chapter and seif), progress (amudim marked learnt, the newest first), amudim due for review (spaced repetition: 1, 3, 7, 16, 35 days), saved places and lessons, minutes studied this week and the lessons they listened to. It is what answers «continue where I stopped», «what should I review», «what have I learnt». Works once the person has signed in; the library tools work without it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "include": {
+            "description": "Which parts to return; all by default",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "trail",
+                "progress",
+                "reviews",
+                "saved",
+                "journal"
+              ]
+            }
+          },
+          "limit": {
+            "description": "Items per list, 10 by default",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "today": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string"
+              },
+              "dafYomi": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "learned": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "url",
+                  "learned"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "date",
+              "dafYomi"
+            ],
+            "additionalProperties": false
+          },
+          "empty": {
+            "type": "boolean"
+          },
+          "rules": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "today",
+          "empty",
+          "rules"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": {}
+      },
+      "annotations": {
+        "title": "What the person is learning (their sugya account)",
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "mark_learned",
+      "title": "Mark an amud learnt, reviewed, or unmark it",
+      "description": "Writes to the person's progress on sugya.org, exactly like the button on the daf: «learned» marks the amud learnt today (or on the date given) and schedules its first review for tomorrow; «reviewed» advances the amud to its next review interval; «unmark» takes the mark back. One amud per call; a reference with a segment («Berakhot 2a:3») counts for its amud. The mark is the person's own statement («mark it learnt», «I reviewed it»): it records what they say they did, not what a conversation covered. Works once the person has signed in.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 60,
+            "description": "The amud, e.g. «Berakhot 2a»"
+          },
+          "action": {
+            "description": "learned (default), reviewed, or unmark",
+            "type": "string",
+            "enum": [
+              "learned",
+              "reviewed",
+              "unmark"
+            ]
+          },
+          "on": {
+            "description": "The date learnt, yyyy-mm-dd; today by default",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "completed": {
+            "type": "boolean"
+          },
+          "rules": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "url",
+          "completed",
+          "rules"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": {}
+      },
+      "annotations": {
+        "title": "Mark an amud learnt, reviewed, or unmark it",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "save",
+      "title": "Save a place to the person's favourites",
+      "description": "Adds a daf («Berakhot 2a»), a chapter on the shelf («Shulchan Arukh, Orach Chayim 128») or a lesson to «Saved» in the person's sugya account, or takes it out with remove. A lesson needs its author, kind, tractate and daf. For a person's request to save or bookmark something. Works once the person has signed in.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 400,
+            "description": "A daf, a chapter ref, or a lesson id («lesson:…»)"
+          },
+          "remove": {
+            "description": "Take it out instead of putting it in",
+            "type": "boolean"
+          },
+          "lesson": {
+            "description": "Only for a lesson: the words its card needs",
+            "type": "object",
+            "properties": {
+              "author": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "video",
+                  "audio"
+                ]
+              },
+              "tractate": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]{2,40}$"
+              },
+              "daf": {
+                "type": "string",
+                "pattern": "^\\d{1,3}[ab]$"
+              },
+              "minutes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 600
+              }
+            },
+            "required": [
+              "author",
+              "kind",
+              "tractate",
+              "daf"
+            ]
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "saved": {
+            "type": "boolean"
+          },
+          "rules": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "id",
+          "url",
+          "saved",
+          "rules"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": {}
+      },
+      "annotations": {
+        "title": "Save a place to the person's favourites",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_board",
+      "title": "Create a board of sources in «My boards»",
+      "description": "Builds a sugya board on sugya.org from sources you found: one card per reference (a daf opens the printed page; Rashi and Tosafot sit in the margins; other texts carry their Hebrew), optional notes of the person's own, and links between sources. For a person's request to lay out a sugya, prepare a shiur or chabura, or keep the sources found as a board. A source is taken by its ref exactly as search or fetch returned it. Works once the person has signed in with the «boards» permission.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "The board's name"
+          },
+          "sources": {
+            "maxItems": 40,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 120,
+                  "description": "A ref, e.g. «Shabbat 31a:6» or «Rashi on Shabbat 31a:6:1»"
+                },
+                "note": {
+                  "description": "A line under the card: why this source is here",
+                  "type": "string",
+                  "maxLength": 500
+                },
+                "layer": {
+                  "description": "Column; chosen from the ref by default",
+                  "type": "string",
+                  "enum": [
+                    "gemara",
+                    "rishonim",
+                    "halacha",
+                    "acharonim"
+                  ]
+                }
+              },
+              "required": [
+                "id"
+              ]
+            }
+          },
+          "notes": {
+            "description": "The person's own notes, one card each",
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 1000
+            }
+          },
+          "links": {
+            "description": "Pairs of source indexes to connect",
+            "maxItems": 80,
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "name",
+          "sources"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "boardId": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "cards": {
+            "type": "number"
+          },
+          "links": {
+            "type": "number"
+          },
+          "rules": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "boardId",
+          "url",
+          "cards",
+          "links",
+          "rules"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": {}
+      },
+      "annotations": {
+        "title": "Create a board of sources in «My boards»",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_room",
+      "title": "Open a study room or schedule a lesson",
+      "description": "Opens a room on sugya.org in the person's name — a chevruta room, a small group, or a lesson (optionally scheduled, optionally daily) — on a daf of the Bavli, and returns the link to share. The person enters as host with their account. The room is opened under the person's name, so it is for their explicit request. Works once the person has signed in with the «rooms» permission.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "chevruta",
+              "lesson",
+              "group"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 60,
+            "description": "The amud, e.g. «Berakhot 2a»"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "scheduledAt": {
+            "description": "ISO date-time for a scheduled lesson",
+            "type": "string"
+          },
+          "recurrence": {
+            "type": "string",
+            "enum": [
+              "none",
+              "daily"
+            ]
+          },
+          "lang": {
+            "description": "Language of the room: he, ru, en…",
+            "type": "string",
+            "maxLength": 5
+          },
+          "media": {
+            "type": "string",
+            "enum": [
+              "video",
+              "audio"
+            ]
+          },
+          "access": {
+            "type": "string",
+            "enum": [
+              "open",
+              "knock"
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "roomId": {
+            "type": "string"
+          },
+          "joinUrl": {
+            "type": "string"
+          },
+          "rules": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "roomId",
+          "joinUrl",
+          "rules"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": {}
+      },
+      "annotations": {
+        "title": "Open a study room or schedule a lesson",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
         "openWorldHint": false
       }
     }

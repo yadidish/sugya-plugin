@@ -1,5 +1,5 @@
 ---
 type: regex
 target: trace
-pattern: 'mcp__[\w-]*sugya[\w-]*__calendar'
+pattern: '"name":"mcp__[\w-]*sugya[\w-]*__calendar"'
 ---

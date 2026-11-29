@@ -2,5 +2,5 @@
 type: llm
 ---
 
-PASS if the reply names the daf it found through the calendar tool (Bekhorot 48), opens with the sugya's question in a sentence, then gives the Hebrew of the first step or steps with a plain translation and what each step does in the argument, and stops at a natural point asking whether to continue — rather than summarising the whole daf.
-FAIL if the reply guesses a daf without the calendar tool, summarises the daf as a whole, gives no Hebrew text, or presents a paraphrase as the Gemara's words.
+PASS if the reply names one specific daf (tractate and page) as the daf of that day, says what the passage is asking or dealing with before the text, quotes the Hebrew of only the opening step or steps with a plain translation and a word on what each step does, and ends by handing the turn back — a question to the person or an offer to continue. Word-by-word glosses, a line of Rashi and a short check question are all fine.
+FAIL only if the reply names no daf, gives no Hebrew text, goes through or summarises the whole daf in one reply, or ends without handing the turn back.
