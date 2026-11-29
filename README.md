@@ -51,11 +51,11 @@ client-id metadata document for `/me` and `/mcp`.
 | `find-source` | «Where does ‹דעלך סני לחברך לא תעביד› come from?» — the earliest source, confirmed in the text |
 | `marei-mekomot` | «What are the sources on washing hands in the morning?» — Gemara, Rambam, Shulchan Arukh, Mishnah Berurah, disagreements marked, no ruling |
 | `calendar` | «When is candle lighting in Bnei Brak? What's the daf?» — Hebrew date, cycles, parasha, zmanim |
-| `sugya-method` | The ground rules behind every answer: search in Hebrew, read before quoting, cite with a link, one language plus Hebrew |
+| `sugya-method` | How every answer is built: search in Hebrew, read before quoting, cite with a link, one language plus Hebrew |
 
 The skills are text; the data comes from seven read-only MCP tools on `mcp.sugya.org`:
 `search`, `fetch`, `get_links`, `calendar`, `lookup_word`, `find_resources`, `get_method`.
-A client that cannot load skills gets the same methods from `get_method`.
+A client that cannot load skills can read the same methods as reference text from `get_method`; the tools' own descriptions say what each one needs.
 
 ## Your own learning (optional sign-in)
 

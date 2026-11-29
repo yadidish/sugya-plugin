@@ -1,6 +1,6 @@
 ---
 name: sugya-method
-description: The ground rules for answering any question about Torah, Talmud, halakhah or Jewish texts from the sugya library — search in Hebrew, read before quoting, cite every claim with a reference and link, give sources rather than rulings. Load before any Torah answer; every other sugya skill builds on it.
+description: How a question about Torah, Talmud, halakhah or Jewish texts is answered from the sugya library — search in Hebrew, read before quoting, cite every claim with a reference and link, give sources rather than rulings. Use for any question about Torah, Talmud, halakhah or Jewish texts; every other sugya skill builds on it.
 user-invocable: false
 ---
 
@@ -48,7 +48,7 @@ scope: no modern or academic commentary, no open web, no memory.
 | `calendar(date?, location?)` | Today's daf, the Hebrew date, the parasha, the learning cycles; with a city, candle lighting and zmanim. |
 | `lookup_word(word)` | A word of the Gemara: vocalisation, Hebrew gloss, Jastrow entry, where it occurs. |
 | `find_resources(kind, id?, query?)` | Links to shiurim, review pages and rabbinic Q&A archives — other people's pages, to be opened and read, never summarised from memory. |
-| `get_method(method)` | This method and the task methods as text, for a client that cannot load skills. |
+| `get_method(method)` | This method and the task methods as reference text, for a person who asks to read one. |
 
 With the person signed in to their sugya account (the server asks once, through OAuth), five more
 tools act on their own learning — use them only when the person asks about or for it:
