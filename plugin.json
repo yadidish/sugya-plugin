@@ -27,7 +27,7 @@
         "shortDescription": "Torah and Talmud, with sources",
         "longDescription": "sugya gives the assistant the classical Torah library — Tanakh, Mishnah, Talmud Bavli and Yerushalmi with their commentaries, Midrash, Rambam, Tur and Shulchan Arukh with Mishnah Berurah, Responsa, Musar and Chasidut — through search, reading by exact reference, the links between texts, a dictionary of the Gemara's words and the Jewish calendar (Hebrew date, daf yomi, parasha, zmanim). Every answer cites the text it read, with a link to sugya.org.\n\nFor people who learn: daf yomi, a chavruta over a sugya, finding where something is written, a list of sources on a topic. The library needs no account. If you sign in with your sugya.org account, the assistant can also see where you stopped and what is due for review, mark an amud as learnt, save a place, put sources on a board and open a study room — only what you ask for.\n\nLimitations: the texts and the search index are Hebrew and Aramaic, and translations are not served; modern works are not in the library. sugya shows where the sources are and does not rule: for practical halakhah, ask a rav.",
         "developerName": "sugya.org",
-        "category": "Education",
+        "category": "Education & Research",
         "capabilities": [
           "Search the classical Torah library",
           "Read a source by exact reference",
