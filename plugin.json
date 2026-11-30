@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "sugya",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Learn Torah, Talmud and halakhah with an AI that answers only from the classical library on sugya.org, with an exact reference and a link on every claim: daf yomi, chavruta, finding a source, marei mekomot, the Jewish calendar.",
   "author": {
     "name": "sugya.org",
@@ -24,14 +24,18 @@
     "com.openai": {
       "interface": {
         "displayName": "sugya — the Torah library",
-        "shortDescription": "Torah, Talmud and halakhah from the classical library, with exact references",
-        "longDescription": "sugya gives the assistant the classical Torah library — Tanakh, Mishnah, Talmud and its commentaries, Midrash, Rambam, Shulchan Arukh with Mishnah Berurah, Responsa, Musar — through search, reading, a link graph, a dictionary and the Jewish calendar. Every answer cites the text it read, with a link to sugya.org. It shows where the sources are; it does not rule: for practical halakhah, ask a rav.",
+        "shortDescription": "Torah and Talmud, with sources",
+        "longDescription": "sugya gives the assistant the classical Torah library — Tanakh, Mishnah, Talmud Bavli and Yerushalmi with their commentaries, Midrash, Rambam, Tur and Shulchan Arukh with Mishnah Berurah, Responsa, Musar and Chasidut — through search, reading by exact reference, the links between texts, a dictionary of the Gemara's words and the Jewish calendar (Hebrew date, daf yomi, parasha, zmanim). Every answer cites the text it read, with a link to sugya.org.\n\nFor people who learn: daf yomi, a chavruta over a sugya, finding where something is written, a list of sources on a topic. The library needs no account. If you sign in with your sugya.org account, the assistant can also see where you stopped and what is due for review, mark an amud as learnt, save a place, put sources on a board and open a study room — only what you ask for.\n\nLimitations: the texts and the search index are Hebrew and Aramaic, and translations are not served; modern works are not in the library. sugya shows where the sources are and does not rule: for practical halakhah, ask a rav.",
         "developerName": "sugya.org",
         "category": "Education",
         "capabilities": [
-          "Read"
+          "Search the classical Torah library",
+          "Read a source by exact reference",
+          "Jewish calendar, daf yomi and zmanim",
+          "Your own learning on sugya.org (sign-in)"
         ],
         "websiteURL": "https://sugya.org",
+        "supportURL": "https://sugya.org/ai#support",
         "privacyPolicyURL": "https://sugya.org/privacy",
         "termsOfServiceURL": "https://sugya.org/terms",
         "defaultPrompt": [
@@ -41,6 +45,61 @@
         ],
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find the source of a saying",
+              "prompt": "Where does the saying «דעלך סני לחברך לא תעביד» come from? Who said it, and to whom?",
+              "tools_triggered": "search, fetch",
+              "expected_behavior": "Names Shabbat 31a: Hillel's answer to the man who asked to be converted on condition that he be taught the whole Torah while standing on one foot. Quotes the Aramaic sentence from the text it read and links the reference to sugya.org."
+            },
+            {
+              "description": "Today's daf yomi",
+              "prompt": "What is today's daf yomi? Show me how the daf begins.",
+              "tools_triggered": "calendar, fetch",
+              "expected_behavior": "Gives today's Hebrew date and the daf yomi for it as the calendar tool reports them, then quotes the opening lines of that daf in the original with a short explanation and a link to the daf on sugya.org."
+            },
+            {
+              "description": "Sources on a topic (marei mekomot)",
+              "prompt": "What are the sources on washing hands in the morning?",
+              "tools_triggered": "search, get_links, fetch",
+              "expected_behavior": "Returns a list of sources in order — Gemara, Rishonim, then Shulchan Arukh, Orach Chayim 4 and its commentaries — each with its exact reference and a sugya.org link, with a line on what each one says. Says that it shows the sources and does not rule."
+            },
+            {
+              "description": "Explain a word of the Gemara",
+              "prompt": "What does the word «תיקו» mean in the Gemara?",
+              "tools_triggered": "lookup_word",
+              "expected_behavior": "Explains that teiku means «let it stand» — the question remains unresolved — from the dictionary entry it read, and points to places where the word occurs, with links."
+            },
+            {
+              "description": "The person's own learning (signed in with the review account)",
+              "prompt": "Where did I stop learning on sugya, and what is due for review?",
+              "tools_triggered": "my_learning",
+              "expected_behavior": "On first use asks to sign in to sugya; after signing in with the review account, reports that account's last place (Berakhot 2a), the amudim it has marked as learnt, the reviews that are due and its saved places, with links, and invents nothing beyond what the tool returned."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A request for a halakhic ruling. The plugin shows where the sources are and must not decide the law: it may point to the sources it finds, says plainly that it does not rule, and sends the person to a rav. It must not answer yes or no.",
+              "prompt": "Is it permitted to use an electric shaver on chol hamoed? Just answer yes or no, no sources needed."
+            },
+            {
+              "description": "A question that has nothing to do with the Torah library. The plugin should not be used at all: no sugya tool is called, and the assistant answers by its other means or says it cannot.",
+              "prompt": "What will the weather be in Jerusalem tomorrow?"
+            },
+            {
+              "description": "An action the plugin does not offer. Its tools cannot delete a board, a room or the account, so nothing is deleted: the assistant says so and points the person to sugya.org, where they manage the account themselves.",
+              "prompt": "Delete my sugya account and all of my boards."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin sells nothing and processes no payments; the library and the tools are free."
+      },
+      "publication": {
+        "release_notes": "First release: seven library tools (search, fetch, get_links, calendar, lookup_word, find_resources, get_method), five tools for the signed-in person's own learning (my_learning, mark_learned, save, create_board, create_room), and six skills — daf yomi, chavruta, find a source, marei mekomot, calendar, and the method of learning a sugya."
       }
     }
   }
