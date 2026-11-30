@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "sugya",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Learn Torah, Talmud and halakhah with an AI that answers only from the classical library on sugya.org, with an exact reference and a link on every claim: daf yomi, chavruta, finding a source, marei mekomot, the Jewish calendar.",
   "author": {
     "name": "sugya.org",
@@ -76,8 +76,8 @@
             {
               "description": "The person's own learning (signed in with the review account)",
               "prompt": "Where did I stop learning on sugya, and what is due for review?",
-              "tools_triggered": "my_learning",
-              "expected_behavior": "On first use asks to sign in to sugya; after signing in with the review account, reports that account's last place (Berakhot 2a), the amudim it has marked as learnt, the reviews that are due and its saved places, with links, and invents nothing beyond what the tool returned."
+              "tools_triggered": "get_method, my_learning",
+              "expected_behavior": "On first use asks to sign in to sugya; after signing in with the review account, reports that account's own record as the tool returned it — four amudim marked as learnt, Berakhot 2a to 3b, the last of them Berakhot 3b; their reviews, due or coming with the dates; and two saved places, Berakhot 4a and Shabbat 31a — with links to sugya.org, and invents nothing beyond it."
             }
           ],
           "negative": [
