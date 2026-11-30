@@ -1,4 +1,4 @@
-# sugya — the Torah library for your AI
+# sugya — Torah study with your AI
 
 Learn Torah, Talmud and halakhah with Claude, ChatGPT, Gemini or any MCP client that answers
 **only from the classical library** on [sugya.org](https://sugya.org) — Tanakh, Mishnah,
