@@ -1,6 +1,6 @@
 # Privacy policy — sugya MCP server and plugin
 
-*Last updated 2026-11-06. The policy that binds is the one on the site: [sugya.org/privacy](https://sugya.org/privacy) and [sugya.org/terms](https://sugya.org/terms); this file is the server-specific summary.*
+*Last updated 2026-11-30. The policy that binds is the one on the site: [sugya.org/privacy](https://sugya.org/privacy) and [sugya.org/terms](https://sugya.org/terms); this file is the server-specific summary.*
 
 The sugya plugin connects an AI assistant (Claude, ChatGPT, Gemini, Claude Code, Codex or any
 MCP client) to the MCP server at `mcp.sugya.org`, operated by sugya.org — `/library` (the
@@ -35,7 +35,10 @@ and the written methods, and is not sold or shared.
 account. To use them you sign in once on `mcp.sugya.org/authorize` with the same account as on
 the site and allow the client the permissions you tick (`learning`, `boards`, `rooms`). The
 client receives a key that opens only those tools, bound to those permissions; it never sees
-your password or your site session. The key expires after an hour and is renewed while in use;
+your password or your site session. A client that asks for it is also offered the email address
+of your account, as a tick of its own on that page which you can clear: the client's provider
+(OpenAI, for one) uses it to know which account is linked and to apply the rules of a workspace;
+with it goes the account's internal identifier and nothing else about you. The key expires after an hour and is renewed while in use;
 ninety days without use ends it. We keep the client's registration (name, callback address),
 which account allowed it, when, with which permissions, and one-way hashes of the keys.
 Disconnecting the client in its connector settings revokes the key. Calls made with your
