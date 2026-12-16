@@ -1,9 +1,9 @@
 # Privacy policy — sugya MCP server and plugin
 
-*Last updated 2026-11-30. The policy that binds is the one on the site: [sugya.org/privacy](https://sugya.org/privacy) and [sugya.org/terms](https://sugya.org/terms); this file is the server-specific summary.*
+*Last updated 2026-12-16. The policy that binds is the one on the site: [sugya.org/privacy](https://sugya.org/privacy) and [sugya.org/terms](https://sugya.org/terms); this file is the server-specific summary.*
 
 The sugya plugin connects an AI assistant (Claude, ChatGPT, Gemini, Claude Code, Codex or any
-MCP client) to the MCP server at `mcp.sugya.org`, operated by sugya.org — `/library` (the
+MCP client) to the MCP server at `mcp.sugya.org`, operated by sugya.org (owner and operator: Moshe Krasilshchikov) — `/library` (the
 public library alone, no account and no login), `/me` (the library plus your own learning,
 sign-in when you add it) or `/mcp` (both, sign-in when a personal tool is called). The
 server serves a public library of classical Torah texts; the personal tools are described below.
