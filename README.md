@@ -9,38 +9,8 @@ It shows **where it is written**; it does not rule. For practical halakhah, ask 
 
 ## Install
 
-The server has three addresses, so you can pick what your assistant gets:
-
-| Address | What it has | Sign-in |
-| --- | --- | --- |
-| `https://mcp.sugya.org/library` | the library — seven read-only tools | never |
-| `https://mcp.sugya.org/me` | the library plus your own learning — twelve tools | once, when you add it (your sugya.org account) |
-| `https://mcp.sugya.org/mcp` | both in one | only when a personal tool is called |
-
-**Claude (claude.ai, desktop, mobile)** — one click fills the connector form; confirm it:
-
-- Library only: [Add sugya to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=sugya&connectorUrl=https%3A%2F%2Fmcp.sugya.org%2Flibrary) — choose **No sign-in**.
-- With your own learning: [Add sugya (your account) to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=sugya&connectorUrl=https%3A%2F%2Fmcp.sugya.org%2Fme) — leave **Sign in now**; Claude sends you to sign in with your sugya account right away.
-- Both in one: the same form with `https://mcp.sugya.org/mcp` and **Sign in when needed** — Claude asks you to sign in the first time a personal tool is called.
-
-**ChatGPT** (Plus and up; no developer mode needed) — *Plugins → Add → Add custom MCP server*:
-
-- Library only: name `sugya`, URL `https://mcp.sugya.org/library`, authentication **No authentication**.
-- With your own learning: URL `https://mcp.sugya.org/me`, authentication **OAuth** — ChatGPT sends you to sign in with your sugya account; when it then offers «Sign in with sugya», take it.
-- `https://mcp.sugya.org/mcp` with **OAuth or no authentication** also works, but keep to one connection: if you first chose «Use without an account» and sign in later, ChatGPT holds two links and asks which one to use.
-
-**Gemini** (gemini.google.com, a personal Google account) — *Customize → Connected Apps →
-Create custom app*: paste the address, Next, tick the acknowledgment, Connect. With
-`https://mcp.sugya.org/me` Gemini sends you to sign in with your sugya account (leave Client ID
-and secret empty), then shows the twelve actions and «Connect» once more to save. In a chat,
-name the app or pick it with «@». Custom apps in Gemini are English-only for now.
-
-**Claude Code** — the plugin, with its skills: open `/plugin`, add the marketplace
-`yadidish/sugya-plugin` and install `sugya` from it. Or the bare server, without skills: add one
-of the addresses above as an HTTP MCP server named `sugya`.
-
-**Any other MCP client** — Streamable HTTP; OAuth 2.1 with dynamic registration or a
-client-id metadata document for `/me` and `/mcp`.
+How to connect sugya to Claude, ChatGPT, Gemini or Claude Code, with or without your own
+sugya.org account, is described step by step on the sugya.org/ai page.
 
 ## What it does
 
