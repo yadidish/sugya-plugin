@@ -83,8 +83,7 @@ you can disconnect it in the client's connector settings. The library works with
 The live server is scored against a gold set of 73 questions with the references a correct
 answer must reach (success@1, Recall@5/10, MRR, empty rate); the set and its runner are kept
 with the server's code, not in this plugin.
-`evals/` holds the `claude plugin eval` suite — positive cases for each skill and negative
-cases that must not fire or must decline — with recorded answers of the real server as mocks.
+The `claude plugin eval` suite — positive cases for each skill and negative cases (no ruling, no invented quotation, silence off-topic) — is kept in the project's own repository, outside this bundle.
 
 ## Privacy
 
