@@ -25,5 +25,5 @@
   "supportUrl": "https://github.com/yadidish/sugya-plugin/issues",
   "privacyPolicyUrl": "https://sugya.org/privacy",
   "termsOfServiceUrl": "https://sugya.org/terms",
-  "icon": "./assets/icon.png"
+  "icon": "./.claude-plugin/icon.png"
 }
