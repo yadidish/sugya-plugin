@@ -24,6 +24,5 @@
   "documentationUrl": "https://github.com/yadidish/sugya-plugin#readme",
   "supportUrl": "https://github.com/yadidish/sugya-plugin/issues",
   "privacyPolicyUrl": "https://sugya.org/privacy",
-  "termsOfServiceUrl": "https://sugya.org/terms",
-  "icon": "./.claude-plugin/icon.png"
+  "termsOfServiceUrl": "https://sugya.org/terms"
 }
