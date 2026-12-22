@@ -7,7 +7,7 @@ with Mishnah Berurah, Responsa, Musar — with an exact reference and a link on 
 
 It shows **where it is written**; it does not rule. For practical halakhah, ask a rav.
 
-## Install
+## Connecting
 
 How to connect sugya to Claude, ChatGPT, Gemini or Claude Code, with or without your own
 sugya.org account, is described step by step on the sugya.org/ai page.
@@ -53,7 +53,7 @@ you can disconnect it in the client's connector settings. The library works with
 The live server is scored against a gold set of 73 questions with the references a correct
 answer must reach (success@1, Recall@5/10, MRR, empty rate); the set and its runner are kept
 with the server's code, not in this plugin.
-The `claude plugin eval` suite — positive cases for each skill and negative cases (no ruling, no invented quotation, silence off-topic) — is kept in the project's own repository, outside this bundle.
+The skills have their own test cases — positive ones for each skill and negative ones (no ruling, no invented quotation, silence off-topic) — kept in the project's own repository, outside this bundle.
 
 ## Privacy
 
@@ -64,5 +64,5 @@ thirty days; see [sugya.org/privacy](https://sugya.org/privacy) and [sugya.org/t
 ## Source
 
 The server lives in the sugya.org monorepo (`apps/mcp`); this repository is the plugin —
-skills, manifests for Claude and OpenAI, the gold set and the eval suite. Issues and
+the skills and the manifest. Issues and
 questions: [GitHub issues](https://github.com/yadidish/sugya-plugin/issues) or support@sugya.org.
